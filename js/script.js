@@ -125,6 +125,32 @@ document.addEventListener('DOMContentLoaded', function() {
     
     if (rsvpForm) {
         const submitButton = rsvpForm.querySelector('button[type="submit"]');
+        const acompanhantesInput = document.getElementById('acompanhantes');
+        const membrosFamiliaGroup = document.getElementById('membrosFamiliaGroup');
+        const membrosFamiliaInput = document.getElementById('membrosFamilia');
+
+        const toggleMembrosFamiliaField = () => {
+            if (!acompanhantesInput || !membrosFamiliaGroup || !membrosFamiliaInput) {
+                return;
+            }
+
+            const acompanhantesCount = Number.parseInt(acompanhantesInput.value, 10);
+            const hasAcompanhantes = Number.isFinite(acompanhantesCount) && acompanhantesCount > 0;
+
+            membrosFamiliaGroup.hidden = !hasAcompanhantes;
+            membrosFamiliaInput.required = hasAcompanhantes;
+
+            if (!hasAcompanhantes) {
+                membrosFamiliaInput.value = '';
+            }
+        };
+
+        if (acompanhantesInput) {
+            acompanhantesInput.addEventListener('input', toggleMembrosFamiliaField);
+            acompanhantesInput.addEventListener('change', toggleMembrosFamiliaField);
+        }
+
+        toggleMembrosFamiliaField();
 
         rsvpForm.addEventListener('submit', async function(e) {
             e.preventDefault();
@@ -136,6 +162,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 telefone: document.getElementById('telefone').value.trim(),
                 presenca: document.getElementById('presenca').value,
                 acompanhantes: document.getElementById('acompanhantes').value,
+                membrosFamilia: membrosFamiliaInput ? membrosFamiliaInput.value.trim() : '',
                 mensagem: document.getElementById('mensagem').value.trim()
             };
             
@@ -177,6 +204,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 
                 setTimeout(() => {
                     rsvpForm.reset();
+                    toggleMembrosFamiliaField();
                     hideMessage();
                 }, 5000);
             } catch (err) {

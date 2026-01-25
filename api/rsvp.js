@@ -47,7 +47,7 @@ module.exports = async function handler(req, res) {
     await resend.emails.send({
       from: 'Lorena & Willian <onboarding@resend.dev>',
       to: 'willian.silvacosta@hotmail.com',
-      subject: `RSVP - ${nome}`,
+      subject: `Confirmação de presença - ${nome}`,
       replyTo: email,
       text,
     });
