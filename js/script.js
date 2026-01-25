@@ -124,10 +124,12 @@ document.addEventListener('DOMContentLoaded', function() {
     const rsvpMessage = document.getElementById('rsvpMessage');
     
     if (rsvpForm) {
-        rsvpForm.addEventListener('submit', function(e) {
+        const submitButton = rsvpForm.querySelector('button[type="submit"]');
+
+        rsvpForm.addEventListener('submit', async function(e) {
             e.preventDefault();
             
-            // Obter valores do formulário
+            // Obter valores do formulario
             const formData = {
                 nome: document.getElementById('nome').value.trim(),
                 email: document.getElementById('email').value.trim(),
@@ -137,33 +139,57 @@ document.addEventListener('DOMContentLoaded', function() {
                 mensagem: document.getElementById('mensagem').value.trim()
             };
             
-            // Validação básica
+            // Validacao basica
             if (!formData.nome || !formData.email || !formData.presenca) {
-                showMessage('Por favor, preencha todos os campos obrigatórios!', 'error');
+                showMessage('Por favor, preencha todos os campos obrigatorios!', 'error');
                 return;
             }
             
-            // Validação de email
+            // Validacao de email
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             if (!emailRegex.test(formData.email)) {
-                showMessage('Por favor, insira um e-mail válido!', 'error');
+                showMessage('Por favor, insira um e-mail valido!', 'error');
                 return;
             }
-            
-            // Simular envio (aqui você pode integrar com um backend ou serviço de email)
-            showMessage('Obrigado pela confirmação! Sua presença é muito importante para nós. ❤️', 'success');
-            
-            // Salvar no localStorage (opcional - para manter os dados localmente)
-            saveRSVPToLocalStorage(formData);
-            
-            // Limpar formulário após 3 segundos
-            setTimeout(() => {
-                rsvpForm.reset();
-                hideMessage();
-            }, 5000);
+
+            const originalButtonText = submitButton ? submitButton.textContent : '';
+            if (submitButton) {
+                submitButton.disabled = true;
+                submitButton.textContent = 'Enviando...';
+            }
+
+            try {
+                const response = await fetch('/api/rsvp', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+                const result = await response.json().catch(() => ({}));
+
+                if (!response.ok) {
+                    throw new Error(result.error || 'Falha ao enviar.');
+                }
+
+                showMessage('Obrigado pela confirmacao! Sua presenca e muito importante para nos.', 'success');
+                saveRSVPToLocalStorage(formData);
+                
+                setTimeout(() => {
+                    rsvpForm.reset();
+                    hideMessage();
+                }, 5000);
+            } catch (err) {
+                showMessage('Nao foi possivel enviar agora. Tente novamente.', 'error');
+            } finally {
+                if (submitButton) {
+                    submitButton.disabled = false;
+                    submitButton.textContent = originalButtonText;
+                }
+            }
         });
     }
-    
+
     function showMessage(message, type) {
         rsvpMessage.textContent = message;
         rsvpMessage.className = `rsvp-message ${type}`;
@@ -428,3 +454,4 @@ document.addEventListener('DOMContentLoaded', function() {
     
     console.log('🎉 Site de casamento carregado com sucesso!');
 });
+
