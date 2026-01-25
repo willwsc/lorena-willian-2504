@@ -129,6 +129,14 @@ document.addEventListener('DOMContentLoaded', function() {
         const membrosFamiliaGroup = document.getElementById('membrosFamiliaGroup');
         const membrosFamiliaInput = document.getElementById('membrosFamilia');
 
+        const setAcompanhantesDefault = () => {
+            if (!acompanhantesInput) {
+                return;
+            }
+
+            acompanhantesInput.value = '0';
+        };
+
         const toggleMembrosFamiliaField = () => {
             if (!acompanhantesInput || !membrosFamiliaGroup || !membrosFamiliaInput) {
                 return;
@@ -150,6 +158,7 @@ document.addEventListener('DOMContentLoaded', function() {
             acompanhantesInput.addEventListener('change', toggleMembrosFamiliaField);
         }
 
+        setAcompanhantesDefault();
         toggleMembrosFamiliaField();
 
         rsvpForm.addEventListener('submit', async function(e) {
@@ -204,6 +213,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 
                 setTimeout(() => {
                     rsvpForm.reset();
+                    setAcompanhantesDefault();
                     toggleMembrosFamiliaField();
                     hideMessage();
                 }, 5000);

@@ -1436,13 +1436,60 @@ nav ul li a:hover {
   overflow: hidden;
 }
 
+#galeria .section-title{
+  color: #fff;
+  font-size: 4.5em;
+  font-weight: 300;
+  letter-spacing: 5px;
+}
+
+#galeria .section-subtitle{
+  color: rgba(255,255,255,0.85);
+  font-style: normal;
+}
+
+#galeria .section-subtitle .icon-check,
+#galeria .section-subtitle .icon-party{
+  vertical-align: -1px;
+}
+
+#galeria .section-subtitle .icon-check{
+  color: #2f8f4e;
+  margin-left: 8px;
+}
+
+#galeria .section-subtitle .icon-party{
+  color: #c79a3b;
+  margin-left: 6px;
+}
+
+@media screen and (max-width: 968px) {
+  #galeria .section-title{
+    font-size: 3em;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  #galeria .section-title{
+    font-size: 2.5em;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  #galeria .section-title{
+    font-size: 2em;
+    letter-spacing: 2px;
+  }
+}
+
 #galeria::before{
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url("../images/deFrente.jpeg");
-  background-size: cover;
-  background-position: center;
+  background-image: url("../images/diagonalEmPe.jpeg");
+  background-color: #000;
+  background-size: 100% auto;
+  background-position: center 40%;
   background-repeat: no-repeat;
   opacity: 0.90; /* controla a opacidade do fundo */
   z-index: 0;
@@ -1452,5 +1499,91 @@ nav ul li a:hover {
 #galeria .container{
   position: relative;
   z-index: 1;
+}
+
+@media screen and (max-width: 768px) {
+  #galeria::before{
+    background-size: cover;
+    background-position: center 30%;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  #galeria::before{
+    background-size: cover;
+    background-position: center 24%;
+  }
+}
+
+/* RSVP com visual semelhante ao Sobre Nos */
+#rsvp{
+  position: relative;
+  background-image: url("../images/3collage.jpeg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center 35%;
+  background-color: #000;
+  padding: 110px 0;
+}
+
+#rsvp::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.78);
+  z-index: 0;
+}
+
+#rsvp .container{
+  position: relative;
+  z-index: 1;
+}
+
+#rsvp .section-title{
+  color: #fff;
+}
+
+#rsvp .section-subtitle{
+  color: rgba(255,255,255,0.85);
+  font-style: normal;
+}
+
+#rsvp .rsvp-form{
+  background: rgba(0,0,0,0.38);
+  border: 1px solid rgba(255,255,255,0.18);
+  backdrop-filter: blur(10px);
+}
+
+#rsvp .form-group label{
+  color: rgba(255,255,255,0.9);
+}
+
+#rsvp .form-group input,
+#rsvp .form-group select,
+#rsvp .form-group textarea{
+  background-color: rgba(255,255,255,0.95);
+  border-color: rgba(255,255,255,0.3);
+  color: var(--text-dark);
+}
+
+@media (max-width: 968px){
+  #rsvp{
+    padding: 80px 0;
+    background-position: center 30%;
+  }
+}
+
+@media (max-width: 768px){
+  #rsvp{
+    padding: 70px 0;
+    background-position: center 25%;
+  }
+}
+
+@media (max-width: 480px){
+  #rsvp{
+    padding: 60px 0;
+    background-position: center 22%;
+  }
 }
 
